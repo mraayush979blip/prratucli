@@ -227,6 +227,10 @@
   #about-site { position:relative; flex:none; max-width:420px; margin:14px 0 auto; padding:8px 16px; text-align:center; font-size:14px; line-height:1.4; color:#eadfd2; background:#1d1533c9; border-radius:16px; }
   #about-site p { margin:3px 0; }
   #about-site a { color:#ffc46b; font-weight:700; text-decoration:underline; }
+  #about { height:340px; }
+  #about .body { justify-content:safe center; }
+  .credit { margin:6px 0 0; } .credit a { color:#ffc46b; font-weight:700; text-decoration:underline; }
+  @media (max-width:760px) { #about { height:100%; } }
 </style>
 </head>
 <body>
@@ -321,6 +325,7 @@
       <div class="body">
         <h2>Pratuai Linux 1.0</h2>
         <p>A practice Linux computer inside your browser.<br>It is a simulator: network, apt, ssh and top show sample output.<br>Refreshing the page erases everything.</p>
+        <p class="credit">Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a></p>
       </div>
     </section>
   </div>
