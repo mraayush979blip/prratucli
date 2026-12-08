@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Pratu OS - Pratu Linux Practice Terminal by Aayush Sharma | Pratuai</title>
-<meta name="description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma (Acropolis). Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
+<meta name="description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
 <meta name="keywords" content="pratu linux, pratu os, pratu aayush, aayush sharma acropolis, pratuai, pratu cli, aayush sharma linux, linux practice online, linux terminal in browser, learn linux commands">
 <meta name="author" content="Aayush Sharma">
 <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pratu OS">
 <meta property="og:title" content="Pratu OS - Pratu Linux Practice Terminal by Aayush Sharma | Pratuai">
-<meta property="og:description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma (Acropolis). Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
+<meta property="og:description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
 <meta property="og:url" content="https://pratu.levelonedev.tech/">
 <meta property="og:image" content="https://pratu.levelonedev.tech/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -224,7 +224,7 @@
   @media (max-width:760px) { #paper textarea, #tildes { font-size:16px; } }
   #login { flex-direction:column; justify-content:flex-start; overflow:auto; }
   #login form { margin-top:auto; flex:none; }
-  #about-site { position:relative; flex:none; max-width:420px; margin:14px 0 auto; padding:8px 16px; text-align:center; font-size:14px; line-height:1.4; color:#eadfd2; background:#1d1533c9; border-radius:16px; }
+  #about-site { position:relative; flex:none; margin:14px 0 auto; padding:5px 18px; text-align:center; font-size:14px; line-height:1.4; color:#eadfd2; background:#1d1533c9; border-radius:16px; }
   #about-site p { margin:3px 0; }
   #about-site a { color:#ffc46b; font-weight:700; text-decoration:underline; }
   #about { height:340px; }
@@ -267,8 +267,7 @@
     <button>Log in</button>
   </form>
   <footer id="about-site">
-    <p><strong>Pratu OS</strong> (Pratuai) is a free <strong>Pratu Linux</strong> practice terminal in your browser. Learn Linux commands with no install.</p>
-    <p>Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a>, Acropolis</p>
+    <p>Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a></p>
   </footer>
 </div>
 
@@ -350,7 +349,7 @@
       <div class="body">
         <h2>Pratuai Linux 1.0</h2>
         <p>A practice Linux computer inside your browser.<br>It is a simulator: network, apt, ssh and top show sample output.<br>Refreshing the page erases everything.</p>
-        <p class="credit">Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a>, Acropolis</p>
+        <p class="credit">Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a></p>
       </div>
     </section>
   </div>
@@ -722,14 +721,15 @@ $('loginform').addEventListener('submit', async (e) => {
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function boot(done) {
   const screen_ = $('boot');
-  const steps = ['Loading Pratuai kernel', 'Mounted /home', 'Started Network Manager', 'Started OpenSSH server', `Created session for ${username}`, 'Reached target Graphical Interface'];
+  // lasts about 4 seconds, so the browser's own "exit full screen" notice is gone before the desktop shows
+  const steps = ['Loading Pratuai kernel', 'Loading initial ramdisk', 'Started Journal Service', 'Mounted /home', 'Started Login Service', 'Started Network Manager', 'Reached target Network', 'Started OpenSSH server', 'Started Cron daemon', 'Started Accounts Service', `Created session for ${username}`, 'Reached target Graphical Interface'];
   if (calm) { done(); return; }
   screen_.hidden = false; screen_.textContent = '';
   let i = 0;
   const t = setInterval(() => {
     if (i < steps.length) screen_.textContent += `[  OK  ] ${steps[i++]}\n`;
     else { clearInterval(t); screen_.hidden = true; done(); }
-  }, 220);
+  }, 320);
 }
 
 /* dock magnify: same numbers as the dock-magnify extension (1.6x, 14px lift, 2.4 icons) */
