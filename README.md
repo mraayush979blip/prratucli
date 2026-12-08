@@ -1,6 +1,6 @@
 # Pratu OS (Pratuai Linux)
 
-A Linux practice terminal that runs entirely in the browser. Made by [Aayush Sharma](https://itsaayushsharma.vercel.app).
+A Linux practice terminal that runs entirely in the browser. Made by [Aayush Sharma](https://aayush.levelonedev.tech/).
 
 Live (after deployment): https://pratu.levelonedev.tech/
 

@@ -17,9 +17,9 @@
 <meta property="og:title" content="Pratu OS - Pratu Linux Practice Terminal by Aayush Sharma | Pratuai">
 <meta property="og:description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
 <meta property="og:url" content="https://pratu.levelonedev.tech/">
-<meta property="og:image" content="https://pratu.levelonedev.tech/wall.jpg">
+<meta property="og:image" content="https://pratu.levelonedev.tech/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pratu OS", "alternateName": ["Pratuai", "Pratu Linux", "Pratuai Linux", "Pratu CLI"], "url": "https://pratu.levelonedev.tech/", "description": "Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "image": "https://pratu.levelonedev.tech/wall.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Aayush Sharma", "url": "https://itsaayushsharma.vercel.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pratu OS", "alternateName": ["Pratuai", "Pratu Linux", "Pratuai Linux", "Pratu CLI"], "url": "https://pratu.levelonedev.tech/", "description": "Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "image": "https://pratu.levelonedev.tech/preview.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Aayush Sharma", "url": "https://aayush.levelonedev.tech/"}}</script>
 <style>
   :root { --bg:#300a24; --panel:#2c2c2c; --line:#454545; --text:#eee; --dim:#b5b5b5; --green:#8ae234; --blue:#729fcf; --red:#ff8b8b; --accent:#e9642f; --mono:ui-monospace,"Ubuntu Mono","JetBrains Mono",Menlo,Consolas,monospace; }
   * { box-sizing:border-box; }
@@ -118,9 +118,9 @@
   /* ===== laptop look: cream dynamic island, magnifying dock, dark windows ===== */
   :root { --bg:#17130f; --panel:#242424; --line:#3d3a37; --accent:#d99a6c; --cream:#f3eadd; --edge:#d8c8b3; --ink:#3d3023; --green:#9ece6a; --mono:"JetBrains Mono NL","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
   html, body { font-family:"Nimbus Roman","TeX Gyre Termes","Times New Roman",serif; font-size:16px; }
-  body, #login { background:#1a0d04 url(wall.jpg) center/cover no-repeat; }
-  #login::before { content:""; position:absolute; inset:0; background:#12080266; }
-  #login form { position:relative; max-width:340px; padding:26px 24px; border-radius:26px; background:#1c120ae6; border:1px solid #ffffff2e; box-shadow:0 20px 60px #000a; animation:pop .5s cubic-bezier(.2,1.4,.4,1); }
+  body, #login { background:#33204a url(wall.svg) center/cover no-repeat; }
+  #login::before { content:""; position:absolute; inset:0; background:#12082433; }
+  #login form { position:relative; max-width:340px; padding:26px 24px; border-radius:26px; background:#1d1533e6; border:1px solid #ffffff2e; box-shadow:0 20px 60px #000a; animation:pop .5s cubic-bezier(.2,1.4,.4,1); }
   #avatar { background:linear-gradient(135deg,#ffb347,#a2461e); box-shadow:0 0 40px #ff9a2e99; }
   #login button { background:var(--cream); color:var(--ink); font-weight:700; border-radius:20px; }
   #name { border-radius:20px; }
@@ -198,8 +198,8 @@
   #login #eye { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:36px; height:36px; margin:0; padding:6px; background:none; border:0; border-radius:50%; color:var(--text); }
   #eye svg { display:block; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   #eye .slash { display:none; } #eye[aria-pressed=true] .slash { display:inline; }
-  #avatar { display:block; width:112px; height:112px; margin:0 auto 12px; border-radius:50%; background:none; box-shadow:0 0 36px #ff9a2e80; animation:spin-in 1.2s cubic-bezier(.2,.8,.2,1); }
-  @keyframes spin-in { from { transform:rotate(-270deg) scale(.4); opacity:0; } }
+  #avatar { display:block; width:112px; height:112px; margin:0 auto 12px; border-radius:26%; background:none; box-shadow:0 10px 34px #e86f9a66; animation:spin-in 1.2s cubic-bezier(.2,.8,.2,1); }
+  @keyframes spin-in { from { transform:translateY(14px) scale(.8); opacity:0; } }
   @media (prefers-reduced-motion:reduce) { #avatar { animation:none; } }
   #appmenu { position:absolute; z-index:80; left:50%; bottom:80px; transform:translateX(-50%); width:min(440px,calc(100% - 20px)); max-height:calc(100% - 140px); overflow:auto; padding:14px; background:var(--cream); color:var(--ink); border:1px solid var(--edge); border-radius:22px; box-shadow:0 14px 40px #0009; }
   #appsearch { width:100%; padding:8px 14px; border:1px solid var(--edge); border-radius:16px; background:#fff; color:var(--ink); font-size:16px; outline:0; }
@@ -224,7 +224,7 @@
   @media (max-width:760px) { #paper textarea, #tildes { font-size:16px; } }
   #login { flex-direction:column; justify-content:flex-start; overflow:auto; }
   #login form { margin-top:auto; flex:none; }
-  #about-site { position:relative; flex:none; max-width:420px; margin:14px 0 auto; padding:8px 16px; text-align:center; font-size:14px; line-height:1.4; color:#eadfd2; background:#1c120ac9; border-radius:16px; }
+  #about-site { position:relative; flex:none; max-width:420px; margin:14px 0 auto; padding:8px 16px; text-align:center; font-size:14px; line-height:1.4; color:#eadfd2; background:#1d1533c9; border-radius:16px; }
   #about-site p { margin:3px 0; }
   #about-site a { color:#ffc46b; font-weight:700; text-decoration:underline; }
 </style>
@@ -245,7 +245,7 @@
   </form>
   <footer id="about-site">
     <p><strong>Pratu OS</strong> (Pratuai) is a free <strong>Pratu Linux</strong> practice terminal in your browser. Learn Linux commands with no install.</p>
-    <p>Made by <a href="https://itsaayushsharma.vercel.app" target="_blank" rel="author noopener">Aayush Sharma</a></p>
+    <p>Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a></p>
   </footer>
 </div>
 
@@ -535,7 +535,7 @@ function save() {
   status(`"${file.name}" written`);
   return true;
 }
-function closeEditor() { $('editor').hidden = true; refresh(); input.focus(); }
+function closeEditor() { $('editor').hidden = true; refresh(); input.focus(); setTimeout(guard, 800); }
 function vimCommand(c) {
   cmdline.hidden = true;
   if (c === 'q!') closeEditor();
@@ -783,12 +783,22 @@ async function goFull() {
 }
 const noFull = () => (enterFull ? 'Allow full screen to continue.' : 'On iPhone: tap Share, "Add to Home Screen", then open Pratuai from there.');
 let loggedIn = false;
+// If the browser takes Esc for itself while vim is open, treat it as vim's Esc instead of locking.
+// The very next key or tap (like ":") puts the page back in full screen.
+const inVim = () => !$('editor').hidden && file && file.kind === 'vim';
+let wasFull = false;
 function guard() {
-  const locked = loggedIn && !inFull();
+  const full = inFull();
+  if (wasFull && !full && loggedIn && inVim()) normalMode();
+  wasFull = full;
+  const locked = loggedIn && !full && !inVim();
   $('lock').hidden = !locked;
   $('desktop').inert = locked;
   if (locked) $('relock').focus();
 }
+function comeBack(e) { if (loggedIn && inVim() && !inFull() && e.key !== 'Escape') goFull().then(guard); }
+document.addEventListener('keydown', comeBack, true);
+document.addEventListener('click', comeBack, true);
 $('relock').onclick = async () => { await goFull(); guard(); };
 for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, guard);
 addEventListener('resize', guard);
