@@ -771,6 +771,7 @@ tcp   ESTAB  0      0       192.168.1.25:44822  142.250.183.14:443
       return `Generating public/private ed25519 key pair.\nYour identification has been saved in ${base}/id_ed25519\nYour public key has been saved in ${base}/id_ed25519.pub\n`;
     };
     C.cmatrix = () => ({ matrix: true });
+    C.hack = () => ({ hack: true });
     C.neofetch = () => {
       const art = ['                     ', '   ██████████        ', '   ██      ████      ', '   ██        ██      ', '   ██      ████      ', '   ██████████        ', '   ██                ', '   ██                ', '   ██                '];
       const cursor = (i) => (i === 8 ? paint2(5, '   ██     ') + paint2(6, '▄▄▄▄▄▄') + '     ' : paint2(5, art[i] || ' '.repeat(21)));
