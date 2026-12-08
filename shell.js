@@ -772,10 +772,12 @@ tcp   ESTAB  0      0       192.168.1.25:44822  142.250.183.14:443
     };
     C.cmatrix = () => ({ matrix: true });
     C.neofetch = () => {
-      const art = ['                     ', '    ██               ', '      ██             ', '        ██           ', '          ██         ', '        ██           ', '      ██             ', '    ██     ██████    '];
+      const art = ['                     ', '   ██████████        ', '   ██      ████      ', '   ██        ██      ', '   ██      ████      ', '   ██████████        ', '   ██                ', '   ██                ', '   ██                '];
+      const cursor = (i) => (i === 8 ? paint2(5, '   ██     ') + paint2(6, '▄▄▄▄▄▄') + '     ' : paint2(5, art[i] || ' '.repeat(21)));
+      delay = 90; // draws line by line on screen
       const row = (k, v) => `${paint2(5, k)}: ${v}`;
       const info = [`${paint2(5, actor())}@${paint2(5, 'pratuai')}`, '-'.repeat(actor().length + 8), row('OS', 'Pratuai Linux 1.0 x86_64'), row('Kernel', '6.8.0-practice'), row('Uptime', '2 hours, 14 mins'), row('Packages', '1824 (dpkg)'), row('Shell', 'bash 5.2.21'), row('DE', 'GNOME (dynamic island)'), row('Theme', 'ZorinBrown-Earthy'), row('Memory', '2412MiB / 7837MiB'), '', paint2(4, '███') + paint2(3, '███') + paint2(5, '███') + paint2(1, '███') + '███'];
-      return info.map((line, i) => paint2(5, art[i] || ' '.repeat(21)) + '  ' + line).join('\n') + '\n';
+      return info.map((line, i) => cursor(i) + '  ' + line).join('\n') + '\n';
     };
 
     /* ---------- parsing ---------- */

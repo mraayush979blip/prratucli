@@ -232,12 +232,25 @@
   .credit { margin:6px 0 0; } .credit a { color:#ffc46b; font-weight:700; text-decoration:underline; }
   @media (max-width:760px) { #about { height:100%; } }
   #tip { position:fixed; z-index:90; transform:translate(-50%,-100%); padding:4px 12px; white-space:nowrap; pointer-events:none; background:var(--cream); color:var(--ink); border:1px solid var(--edge); border-radius:10px; font-size:14px; font-weight:700; box-shadow:0 6px 18px #0008; }
+  /* logo: the P draws itself, then the cursor blinks */
+  #avatar { border-radius:23%; box-shadow:0 10px 34px #000a, 0 0 0 1px #ffffff1f; }
+  #avatar .draw { stroke-dasharray:1; animation:draw 1.3s .35s ease-in-out backwards; }
+  #avatar .cur { animation:blink 1.1s 1.7s steps(1) infinite, show .01s 1.65s backwards; }
+  @keyframes draw { from { stroke-dashoffset:1; opacity:0; } 1% { opacity:1; } }
+  @keyframes blink { 50% { opacity:0; } }
+  @keyframes show { from { visibility:hidden; } }
+  .k { color:#e9a46a; animation:blink 1.1s steps(1) infinite; }
+  @media (prefers-reduced-motion:reduce) { #avatar .draw, #avatar .cur, .k { animation:none; } }
 </style>
 </head>
 <body>
 <div id="login">
   <form id="loginform" autocomplete="off">
-    <img id="avatar" src="logo.svg" alt="Pratuai logo" width="112" height="112">
+    <svg id="avatar" viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Pratuai logo">
+      <rect width="120" height="120" rx="28" fill="#141218"/>
+      <path class="draw" pathLength="1" d="M42 92V30h22a19 19 0 010 38H42" fill="none" stroke="#f5efe6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="cur" x="68" y="84" width="20" height="8" rx="2" fill="#e9a46a"/>
+    </svg>
     <h1>Pratuai</h1>
     <p>Pratu OS &middot; Linux practice computer</p>
     <input id="name" aria-label="Username" placeholder="Enter your username" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -379,10 +392,10 @@ function print(text, cls) {
 }
 // colour markers from the shell: \x01 blue, \x03 green, \x04 red, \x05 gold, ended by \x02
 function render(target, text, cls) {
-  text.split(/([\x01\x03\x04\x05][^\x02]*\x02)/).forEach((part) => {
+  text.split(/([\x01\x03\x04\x05\x06][^\x02]*\x02)/).forEach((part) => {
     if (!part) return;
     const s = document.createElement('span');
-    const colour = { '\x01': 'd', '\x03': 'x', '\x04': 'r', '\x05': 'g' }[part[0]] || '';
+    const colour = { '\x01': 'd', '\x03': 'x', '\x04': 'r', '\x05': 'g', '\x06': 'k' }[part[0]] || '';
     if (colour || cls) s.className = colour || cls;
     s.textContent = colour ? part.slice(1, -1) : part;
     target.appendChild(s);
@@ -608,7 +621,10 @@ $('next').onclick = () => showLesson(+select.value + 1);
 let top_ = 1;
 const dockButton = (id) => document.querySelector(`[data-win="${id}"]`);
 const raise = (w) => { w.style.zIndex = ++top_; };
-function openWindow(id) { const w = $(id); w.hidden = false; raise(w); dockButton(id).classList.add('open'); if (id === 'files') showFiles(); }
+let greeted = true;
+function openWindow(id) {
+  if (id === 'terminal' && !greeted) { greeted = true; setTimeout(() => submit('neofetch'), 250); } const w = $(id); w.hidden = false; raise(w); dockButton(id).classList.add('open'); if (id === 'files') showFiles();
+  if (id === 'terminal') { screen.scrollTop = screen.scrollHeight; if (matchMedia('(pointer:fine)').matches) setTimeout(() => input.focus()); } }
 function hideWindow(id, closed) { $(id).hidden = true; if (closed) dockButton(id).classList.remove('open'); }
 $('dock').addEventListener('click', (e) => { const b = e.target.closest('button');
   if (!b) return;
@@ -686,9 +702,9 @@ $('loginform').addEventListener('submit', async (e) => {
   $('who').textContent = `Pratuai  |  ${username}`;
   showLesson(0);
   boot(() => {
-    openWindow('lessons'); openWindow('terminal');
-    banner(); submit('neofetch');
-    if (matchMedia('(pointer:fine)').matches) input.focus();
+    // desktop starts empty: the presenter tells students when to open Terminal and Lessons
+    banner(); refresh();
+    greeted = false;
   });
 });
 
@@ -886,7 +902,7 @@ function logout() { loggedIn = false; location.reload(); }
 $('logout').onclick = logout;
 // accidental refresh or Ctrl+W would erase the person's work, so the browser asks first
 addEventListener('beforeunload', (e) => { if (loggedIn) { e.preventDefault(); e.returnValue = ''; } });
-for (const id of ['files', 'about']) $(id).hidden = true;
+for (const id of ['terminal', 'lessons', 'files', 'about']) $(id).hidden = true;
 const tick = () => { $('clock').textContent = new Date().toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }); };
 tick(); setInterval(tick, 10000);
 $('name').value = '';
