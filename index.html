@@ -7,19 +7,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Pratu OS - Pratu Linux Practice Terminal by Aayush Sharma | Pratuai</title>
-<meta name="description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
-<meta name="keywords" content="pratu linux, pratu os, pratu aayush, pratuai, pratu cli, aayush sharma linux, linux practice online, linux terminal in browser, learn linux commands">
+<meta name="description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma (Acropolis). Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
+<meta name="keywords" content="pratu linux, pratu os, pratu aayush, aayush sharma acropolis, pratuai, pratu cli, aayush sharma linux, linux practice online, linux terminal in browser, learn linux commands">
 <meta name="author" content="Aayush Sharma">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pratu.levelonedev.tech/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pratu OS">
 <meta property="og:title" content="Pratu OS - Pratu Linux Practice Terminal by Aayush Sharma | Pratuai">
-<meta property="og:description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
+<meta property="og:description" content="Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma (Acropolis). Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.">
 <meta property="og:url" content="https://pratu.levelonedev.tech/">
 <meta property="og:image" content="https://pratu.levelonedev.tech/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pratu OS", "alternateName": ["Pratuai", "Pratu Linux", "Pratuai Linux", "Pratu CLI"], "url": "https://pratu.levelonedev.tech/", "description": "Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma. Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "image": "https://pratu.levelonedev.tech/preview.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Aayush Sharma", "url": "https://aayush.levelonedev.tech/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pratu OS", "alternateName": ["Pratuai", "Pratu Linux", "Pratuai Linux", "Pratu CLI"], "url": "https://pratu.levelonedev.tech/", "description": "Pratu OS (Pratuai) is a free Linux practice terminal in your browser, made by Aayush Sharma (Acropolis). Learn Linux CLI commands like ls, cd, chmod, tar, ssh and vim. No install needed.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "image": "https://pratu.levelonedev.tech/preview.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Aayush Sharma", "url": "https://aayush.levelonedev.tech/", "affiliation": {"@type": "CollegeOrUniversity", "name": "Acropolis"}}}</script>
 <style>
   :root { --bg:#300a24; --panel:#2c2c2c; --line:#454545; --text:#eee; --dim:#b5b5b5; --green:#8ae234; --blue:#729fcf; --red:#ff8b8b; --accent:#e9642f; --mono:ui-monospace,"Ubuntu Mono","JetBrains Mono",Menlo,Consolas,monospace; }
   * { box-sizing:border-box; }
@@ -118,7 +118,7 @@
   /* ===== laptop look: cream dynamic island, magnifying dock, dark windows ===== */
   :root { --bg:#17130f; --panel:#242424; --line:#3d3a37; --accent:#d99a6c; --cream:#f3eadd; --edge:#d8c8b3; --ink:#3d3023; --green:#9ece6a; --mono:"JetBrains Mono NL","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; }
   html, body { font-family:"Nimbus Roman","TeX Gyre Termes","Times New Roman",serif; font-size:16px; }
-  body, #login { background:#33204a url(wall.svg) center/cover no-repeat; }
+  body, #login { background:#100c16 url(wall.webp) center/cover no-repeat; }
   #login::before { content:""; position:absolute; inset:0; background:#12082433; }
   #login form { position:relative; max-width:340px; padding:26px 24px; border-radius:26px; background:#1d1533e6; border:1px solid #ffffff2e; box-shadow:0 20px 60px #000a; animation:pop .5s cubic-bezier(.2,1.4,.4,1); }
   #avatar { background:linear-gradient(135deg,#ffb347,#a2461e); box-shadow:0 0 40px #ff9a2e99; }
@@ -231,6 +231,7 @@
   #about .body { justify-content:safe center; }
   .credit { margin:6px 0 0; } .credit a { color:#ffc46b; font-weight:700; text-decoration:underline; }
   @media (max-width:760px) { #about { height:100%; } }
+  #tip { position:fixed; z-index:90; transform:translate(-50%,-100%); padding:4px 12px; white-space:nowrap; pointer-events:none; background:var(--cream); color:var(--ink); border:1px solid var(--edge); border-radius:10px; font-size:14px; font-weight:700; box-shadow:0 6px 18px #0008; }
 </style>
 </head>
 <body>
@@ -249,7 +250,7 @@
   </form>
   <footer id="about-site">
     <p><strong>Pratu OS</strong> (Pratuai) is a free <strong>Pratu Linux</strong> practice terminal in your browser. Learn Linux commands with no install.</p>
-    <p>Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a></p>
+    <p>Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a>, Acropolis</p>
   </footer>
 </div>
 
@@ -266,15 +267,16 @@
     <input id="appsearch" type="search" aria-label="Search apps" placeholder="Search apps..." autocomplete="off" autocapitalize="off" spellcheck="false">
     <div id="appgrid"></div>
   </div>
+  <div id="tip" role="tooltip" hidden></div>
   <div id="dock">
-    <button id="appsbtn" title="Apps" aria-label="App menu" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#ffc04d,#c2561a)"><g fill="#fff"><circle cx="13" cy="13" r="3.6"/><circle cx="24" cy="13" r="3.6"/><circle cx="35" cy="13" r="3.6"/><circle cx="13" cy="24" r="3.6"/><circle cx="24" cy="24" r="3.6"/><circle cx="35" cy="24" r="3.6"/><circle cx="13" cy="35" r="3.6"/><circle cx="24" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/></g></svg></button>
-    <button data-win="terminal" title="Terminal"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#48484a,#0b0b0c)"><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M11 15l9 8-9 8M24 33h13"/></svg></button>
-    <button data-win="lessons" title="Lessons"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#ffb340,#ff8a00)"><path fill="#fff" d="M7 12c6-3 11-2 16 2v24c-5-3-10-4-16-2zM41 12c-6-3-11-2-16 2v24c5-3 10-4 16-2z"/></svg></button>
-    <button data-win="files" title="Files"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#fff,#e9eef5)"><path fill="#1f8fe8" d="M7 14a3 3 0 013-3h9l4 4h15a3 3 0 013 3v3H7z"/><path fill="#4fc0ff" d="M7 19h34v16a3 3 0 01-3 3H10a3 3 0 01-3-3z"/></svg></button>
-    <button data-run="neofetch" title="neofetch"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#bf7bff,#5e35d6)"><path fill="#fff" d="M24 7l4.6 11.2L40 19l-8.8 7.6L34 38l-10-6.2L14 38l2.8-11.4L8 19l11.400-.8z"/></svg></button>
-    <button data-run="htop" title="htop"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#1c1c1e,#000)"><path fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 26h8l5-13 8 24 5-15 3 4h7"/></svg></button>
-    <button data-run="cmatrix" title="Matrix"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#34d058,#0a7a2c)"><g fill="#fff"><path d="M11 9h4v8h-4zM11 21h4v4h-4zM22 15h4v4h-4zM22 23h4v14h-4zM33 11h4v14h-4zM33 31h4v7h-4z"/></g></svg></button>
-    <button data-win="about" title="About"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#b9bcc4,#6c6f78)"><circle fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="14"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M24 23v9M24 16v.2"/></svg></button>
+    <button id="appsbtn" data-name="Apps" aria-label="App menu" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#ffc04d,#c2561a)"><g fill="#fff"><circle cx="13" cy="13" r="3.6"/><circle cx="24" cy="13" r="3.6"/><circle cx="35" cy="13" r="3.6"/><circle cx="13" cy="24" r="3.6"/><circle cx="24" cy="24" r="3.6"/><circle cx="35" cy="24" r="3.6"/><circle cx="13" cy="35" r="3.6"/><circle cx="24" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/></g></svg></button>
+    <button data-win="terminal" data-name="Terminal"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#48484a,#0b0b0c)"><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M11 15l9 8-9 8M24 33h13"/></svg></button>
+    <button data-win="lessons" data-name="Lessons"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#ffb340,#ff8a00)"><path fill="#fff" d="M7 12c6-3 11-2 16 2v24c-5-3-10-4-16-2zM41 12c-6-3-11-2-16 2v24c5-3 10-4 16-2z"/></svg></button>
+    <button data-win="files" data-name="Files"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#fff,#e9eef5)"><path fill="#1f8fe8" d="M7 14a3 3 0 013-3h9l4 4h15a3 3 0 013 3v3H7z"/><path fill="#4fc0ff" d="M7 19h34v16a3 3 0 01-3 3H10a3 3 0 01-3-3z"/></svg></button>
+    <button hidden data-run="neofetch" data-name="neofetch"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#bf7bff,#5e35d6)"><path fill="#fff" d="M24 7l4.6 11.2L40 19l-8.8 7.6L34 38l-10-6.2L14 38l2.8-11.4L8 19l11.400-.8z"/></svg></button>
+    <button hidden data-run="htop" data-name="htop"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#1c1c1e,#000)"><path fill="none" stroke="#30d158" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 26h8l5-13 8 24 5-15 3 4h7"/></svg></button>
+    <button hidden data-run="cmatrix" data-name="Matrix"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#34d058,#0a7a2c)"><g fill="#fff"><path d="M11 9h4v8h-4zM11 21h4v4h-4zM22 15h4v4h-4zM22 23h4v14h-4zM33 11h4v14h-4zM33 31h4v7h-4z"/></g></svg></button>
+    <button data-win="about" data-name="About"><svg viewBox="0 0 48 48" aria-hidden="true" style="background:linear-gradient(#b9bcc4,#6c6f78)"><circle fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="24" r="14"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M24 23v9M24 16v.2"/></svg></button>
   </div>
   <div id="area">
     <section class="window" id="lessons">
@@ -325,7 +327,7 @@
       <div class="body">
         <h2>Pratuai Linux 1.0</h2>
         <p>A practice Linux computer inside your browser.<br>It is a simulator: network, apt, ssh and top show sample output.<br>Refreshing the page erases everything.</p>
-        <p class="credit">Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a></p>
+        <p class="credit">Made by <a href="https://aayush.levelonedev.tech/" target="_blank" rel="author noopener">Aayush Sharma</a>, Acropolis</p>
       </div>
     </section>
   </div>
@@ -808,11 +810,31 @@ $('relock').onclick = async () => { await goFull(); guard(); };
 for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, guard);
 addEventListener('resize', guard);
 
+/* name label above the dock icon under the mouse */
+for (const b of $('dock').querySelectorAll('button')) if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', b.dataset.name);
+let tipFor = null;
+function placeTip() {
+  const r = tipFor.getBoundingClientRect();
+  $('tip').style.left = `${r.left + r.width / 2}px`;
+  $('tip').style.top = `${r.top - 10}px`;
+}
+function showTip(b) {
+  tipFor = b;
+  $('tip').hidden = !b;
+  if (b) { $('tip').textContent = b.dataset.name; placeTip(); }
+}
+$('dock').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') showTip(e.target.closest('button')); });
+$('dock').addEventListener('pointermove', () => requestAnimationFrame(() => { if (tipFor) placeTip(); }));
+$('dock').addEventListener('pointerleave', () => showTip(null));
+$('dock').addEventListener('click', () => showTip(null));
+$('dock').addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) showTip(e.target); });
+$('dock').addEventListener('focusout', () => showTip(null));
+
 /* app menu: same apps and icons as the dock */
 const appmenu = $('appmenu'), appsearch = $('appsearch');
 for (const source of $('dock').querySelectorAll('[data-win], [data-run]')) {
   const app = document.createElement('button');
-  app.append(source.querySelector('svg').cloneNode(true), source.title);
+  app.append(source.querySelector('svg').cloneNode(true), source.dataset.name);
   app.onclick = () => { showApps(false); source.click(); };
   $('appgrid').appendChild(app);
 }
